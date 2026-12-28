@@ -1,0 +1,36 @@
+<template>
+  <style>
+@font-face{font-family:'Caveat';src:url('assets/fonts/caveat.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#15102E;font-family:'Inter',sans-serif;color:#14122B}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.abs{position:absolute}.full{position:absolute;inset:0}
+.big{position:absolute;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.v{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.flood{position:absolute;width:200px;height:200px;border-radius:50%;margin:-100px 0 0 -100px}
+#yr-shot{transform-origin:0 0;overflow:hidden}.lid{left:436px;top:72px;width:1048px;height:604px;transform-origin:50% 97%}.bez{position:absolute;inset:0;border-radius:30px 30px 8px 8px;background:#2C2748;box-shadow:inset 0 0 0 3px #4A4370}.base{left:330px;top:672px;width:1260px;height:44px;background:linear-gradient(#D9D5EC,#9C95BF);border-radius:6px 6px 34px 34px}.base:after{content:"";position:absolute;left:530px;top:0;width:200px;height:14px;background:#8A83AE;border-radius:0 0 14px 14px}
+  </style>
+  <div id="root" data-composition-id="yours" data-width="1920" data-height="1080">
+    <div id="yr-base" class="abs base"></div>
+    <div id="yr-lid" class="abs lid"><div class="bez"></div></div>
+    <div id="yr-shot" class="full"><img class="v" src="assets/img/undo-end.jpg" alt=""></div>
+    <div id="yr-line" class="big" style="left:0;width:1920px;text-align:center;top:802px;font-size:98px;color:#fff">Your map is saved on your computer</div>
+    <div id="yr-note" class="abs" style="left:0;width:1920px;text-align:center;top:940px;font-size:42px;font-weight:600;color:#C9C2F2">Your questions go to the AI you choose</div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#yr-shot",{x:0,y:0,scaleX:1,scaleY:1},{x:460,y:96,scaleX:0.5208,scaleY:0.5208,duration:.75,ease:"power3.inOut"},0);
+      tl.fromTo("#yr-lid",{opacity:0},{opacity:1,duration:.1},.35);
+      tl.fromTo("#yr-base",{y:500},{y:0,duration:.5,ease:"expo.out"},.5);
+      tl.fromTo("#yr-line",{clipPath:"inset(-10% 50% -20% 50%)"},{clipPath:"inset(-10% 0% -20% 0%)",duration:.55,ease:"power4.out"},1.1);
+      tl.fromTo("#yr-note",{opacity:0},{opacity:1,duration:.25},2.3);
+      tl.to("#yr-shot",{scaleY:0.006,y:654,duration:.5,ease:"power2.in"},4.65);
+      tl.to("#yr-lid",{scaleY:.02,duration:.5,ease:"power2.in"},4.65);
+      tl.to(["#yr-line","#yr-note"],{opacity:0,duration:.25},4.75);
+      tl.to(["#yr-base","#yr-lid","#yr-shot"],{opacity:0,duration:.15},5.22);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["yours"] = tl;
+    })();
+  </script>
+</template>

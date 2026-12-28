@@ -1,48 +1,65 @@
-<div align="center">
+# Neuron 2.8 Aatvan
 
-# NeuroOS
+**NeuroOS, your second brain as a living map.**
 
-**Your second brain as a living map.**<br>
-Make dots and domains, connect them, drop files on them, and ask an AI that knows what is in there.
+Make dots and domains, connect them, plan your tasks, and ask an AI that knows what is in there.
 
 Windows · macOS · Linux · runs on your own computer · works without an account
 
-<a href="media/tour.mp4"><img src="media/tour-video.jpg" alt="Play the tour: the NeuroOS map with You in the middle, seven glowing domains around it, and the chat on the right." width="100%"></a>
+## Overview
 
-▶ [Watch the tour](media/tour.mp4) (33 seconds)
+NeuroOS keeps your notes, ideas, files, people and tasks on one map instead of in many folders.
 
-[Start](#start) · [What it does](#what-it-does) · [Commands](#commands) · [AI models](#ai-models) · [ChatGPT and MCP](#chatgpt-claude-and-codex-mcp) · [Privacy](#what-leaves-your-computer)
+- **You** are in the middle.
+- **Domains** are the big topics around you, such as Health, Work or Study.
+- **Dots** are the things inside a domain: a note, an idea, a file, a person, a task.
+- **Links** are the lines that show what belongs together.
 
-</div>
+Beside the map is an AI chat. It can answer questions about what is on your map, and it can add to the map for you. The app runs on your own computer and opens in its own window.
 
-> The pictures on this page show an example brain. Yours starts empty.
+**New in 2.8**
 
-## The way in
+| New | What it does |
+| --- | --- |
+| **Task Manager** | A separate place for tasks, as a chart or in 3D folders |
+| **`/make` that understands** | Describe what you want, and the AI plans the domains and dots |
+| **Light and dark** | Two modes for the whole app |
+| **Stalk mode** | Dots hide until your mouse is over their domain |
+| **125 icons** | Each domain and dot gets an icon that fits its name |
+| **More AI providers** | 21 to choose from, and many show their models before you add a key |
+| **Files stay where they are** | Files you add are not copied |
+| **3D introduction** | Shows every feature, one by one, when the app opens |
 
-<a href="media/intro.mp4"><img src="media/intro.webp" alt="The opening: one neuron fires, a network grows, it becomes a brain, and the brain lands in the middle of your map." width="100%"></a>
+## Benefits
 
-One neuron fires, a network grows, it becomes a brain, and the brain lands in your map. You can skip it, or turn it off in Settings. ▶ [Watch it as a video](media/intro.mp4)
-
-Then Neuron 2.8 Aatvan shows every feature by itself, one by one, in live 3D, and opens your workspace. You can see it again from Settings.
+- **See how things connect.** A link between two ideas is a line you can see, not something you have to remember.
+- **Start without an account.** Free AI answers with no key. It is slow, one answer every 45 seconds, and you can connect a faster one.
+- **Plan quickly.** `/make a plan to open a bakery` gives you a first plan on the map in one step.
+- **Ask about your own things.** Answers link to the dots they used, so you can check them.
+- **Choose your AI.** Use Claude, GPT, Gemini, many open models, or one that runs on your own computer.
+- **Keep your data with you.** Your map is saved on your computer. What goes out is listed below.
+- **Make mistakes safely.** Undo takes back changes to the map, even a whole plan.
+- **Use fewer apps.** Notes, tasks, files, charts, music, pictures and a terminal are in one window.
 
 ## Start
 
-**On Windows:** download [`Install NeuroOS.bat`](https://github.com/sonal389/NEURON-OS/raw/main/Install%20NeuroOS.bat) and double-click it. It gets the whole project, builds `NeuroOS.exe` on that computer, and puts the app on the desktop and in the Start menu. Nothing has to be installed first. If Windows says it protected your PC, choose *More info*, then *Run anyway*. Close the NeuroOS window to stop it. To remove it, use *Installed apps* in Windows Settings. Your brain stays.
+**On Windows:** click `Install NeuroOS.bat` in the list of files above, press the download button, and double-click the file you get. It gets the whole project, builds `NeuroOS.exe` on that computer, and puts the app on the desktop and in the Start menu. Nothing has to be installed first. If Windows says it protected your PC, choose *More info*, then *Run anyway*. Close the NeuroOS window to stop it. To remove it, use *Installed apps* in Windows Settings. Your brain stays.
 
 **From the source, on any computer:**
 
-You need [Node.js](https://nodejs.org) 18 or newer. [Python](https://www.python.org/downloads/) 3.9 or newer is needed for reading files, search, music, pictures and the full terminal. There is nothing to install from npm or pip.
+You need Node.js 18 or newer. Python 3.9 or newer is needed for reading files, search, music, pictures and the full terminal. There is nothing to install from npm or pip.
+
+1. Press the green **Code** button at the top of this page, then **Download ZIP**.
+2. Unzip it and open a terminal in that folder.
+3. Run:
 
 ```bash
-git clone https://github.com/sonal389/NEURON-OS.git
-cd NEURON-OS
 node start.mjs
 ```
 
 NeuroOS opens in its own window at `http://127.0.0.1:5757`. Keep the terminal open while you use it.
 
-<details>
-<summary><b>The full Mac app</b></summary>
+### The full Mac app
 
 ```bash
 xcode-select --install   # once, if you don't have Apple's free command line tools
@@ -51,10 +68,7 @@ mac/build.sh
 
 This puts **NeuroOS** in your Applications folder. It adds search by meaning and reading the words in pictures and scanned PDFs. Run it again if you move this folder.
 
-</details>
-
-<details>
-<summary><b>Make the downloads for other computers</b></summary>
+### Make the downloads for other computers
 
 `./pack.sh` makes both in `dist/`. They never contain your brain, your files or your keys.
 
@@ -63,54 +77,59 @@ This puts **NeuroOS** in your Applications folder. It adds search by meaning and
 
 The `.exe` was built and checked on a Mac. Neither it nor the installer has been run on a real Windows computer yet.
 
-</details>
+## Screen guide
 
-## What it does
+| Where | What it is for |
+| --- | --- |
+| **Top bar** | Search everything, speak with the microphone, see the AI you are using |
+| **Left sidebar** | Go to the map, your workspace, the Task Manager, AI models, plugins and settings |
+| **Buttons under the top bar** | Show or hide a domain, or add a new one |
+| **The map** | Your dots and domains. This is the main part |
+| **Small buttons on the map** | Zoom, stalk mode, tidy up, connect two dots, full view |
+| **Right panel** | The AI chat, and tabs for files, notes, music, pictures, charts, code and the terminal |
+| **Timeline at the bottom** | Go back in time and see how your brain grew |
 
-### A map of everything you keep
+### How to do the common things
 
-<img src="media/map.jpg" alt="The whole map: seven domains around You, with dots connected across them." width="100%">
+| To do this | Do this |
+| --- | --- |
+| Move around the map | Drag the background. Scroll to zoom |
+| Open a dot or domain | Click it |
+| Move a dot | Drag it |
+| Connect two dots | Hold one dot over another, or type `/connect A to B` |
+| Put a dot in a domain | Drop it on the domain |
+| Add a file | Drop it on the map. It is read and turned into dots |
+| Bring back the order | Press the **Tidy** button or type `/tidy` |
+| Undo | Press ⌘Z on a Mac or Ctrl+Z on Windows |
+| Change between light and dark | **Settings**, then **Mode** |
 
-**Domains** are the big topics. **Dots** are the notes, ideas, tasks, people and files inside them. The colour says which domain a dot belongs to, and the shape says what it is. Drag a dot to move it, hold it over another to connect them, and press undo if you change your mind. Click a domain to look inside:
+### Task Manager
 
-<img src="media/details.jpg" alt="The Research domain selected, with a card showing its dots, links and what is new this week." width="100%">
+Open **Task Manager** in the sidebar, and press **Workspace** to come back. Type a task such as `open shop at 3:00 pm`. While the app is open, it reminds you at that time.
 
-### A Task Manager of its own
+It shows one thing at a time:
 
-Choose **Task Manager** in the sidebar, and **Workspace** to come back. Type a task such as `open shop at 3:00 pm`, then mark it done or do it later. It shows one thing at a time: a chart with a dot for every task, or three 3D folders with your tasks in order. Switch at the top, or in Settings.
+- **Chart:** every task is a dot.
+- **Folders:** three 3D folders, *To do*, *Do later* and *Done*. Click a task for its menu, or drag it to another folder.
 
-### Light, dark and stalk mode
+### Keys
 
-Choose light or dark in Settings. In stalk mode (the eye above the map) your dots hide until your mouse is over their domain.
+| Key | What it does |
+| --- | --- |
+| ⌘K or Ctrl+K | Search |
+| A | Go to the chat |
+| M · D · C | New dot · new domain · connect |
+| F | Fit everything on the screen |
+| + and − | Zoom in and out |
+| ← and → | Move through time |
+| Delete | Delete what is selected. Undo brings it back |
+| ⌘\\ or Ctrl+\\ | Show or hide the right panel |
+| Shift-click | Select several dots |
+| @ | Mention a dot in the chat |
 
-### A chat that knows your map
+### The terminal
 
-<table>
-<tr>
-<td width="50%"><img src="media/chat.jpg" alt="A question about sleep, answered with links to the dots it used."></td>
-<td width="50%"><img src="media/commands.jpg" alt="The command menu that opens when you type a slash."></td>
-</tr>
-<tr>
-<td>Ask anything. Answers link to the dots they used, and you can see each step it took.</td>
-<td>Type <code>/</code> to change your brain without an AI. It takes a moment and can be undone.</td>
-</tr>
-</table>
-
-### A real terminal
-
-<a href="media/terminal.mp4"><img src="media/terminal-video.jpg" alt="Play the video: the Terminal tab running node, npm init, npm install and npx." width="100%"></a>
-
-Your own shell, with `npm`, `git`, `vim`, colours, tabs and links you can click. It is a sealed page of its own: only your keyboard can type into it. The AI, connected assistants and the rest of the app cannot.
-
-On Windows, commands such as `npm` work, but full-screen programs such as `vim` do not.
-
-### And also
-
-- **Files:** drop a PDF, Word, Excel, PowerPoint or text file on the map. It is read, filed under a domain and turned into connected dots.
-- **Lists:** paste a list with headings and write `add these dots`. Headings become domains, lines become dots.
-- **Pictures:** `/image a fox in the snow` uses FLUX.3.
-- **Music:** free full songs from Audius, and your own Spotify app.
-- **Your own scripts:** put a `.py` or `.sh` file in `scripts/` and it appears in the Create tab.
+It is your computer's own command line, with `npm`, `git`, colours and tabs. Only your keyboard can type into it. The AI and connected assistants cannot. On Windows, full-screen programs such as `vim` do not work in it.
 
 ## Commands
 
@@ -137,8 +156,6 @@ Plain words work too: *make a dot called Guitar in Health*. The AI can also make
 ## AI models
 
 NeuroOS answers right away through **Free AI**, with no key. To add another, open **AI Models** and paste a key. It is tried first, and saved only if it works.
-
-<p align="center"><img src="media/models.jpg" alt="The AI Models page: Free AI is ready, and Groq, Ollama Cloud and others can be added with a key." width="520"></p>
 
 | Provider | What you need |
 | --- | --- |
@@ -173,15 +190,13 @@ claude mcp add --transport http neuroos http://127.0.0.1:5757/mcp
 codex mcp add neuroos --url http://127.0.0.1:5757/mcp
 ```
 
-**ChatGPT** cannot reach your computer directly, so it needs OpenAI's [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels). The steps are in the app under **Plugins**:
-
-<p align="center"><img src="media/plugins.jpg" alt="The Plugins page with the steps to connect ChatGPT." width="520"></p>
+**ChatGPT** cannot reach your computer directly, so it needs OpenAI's Secure MCP Tunnel. The steps are in the app under **Plugins**.
 
 Assistants can make domains, dots and projects, connect them, rename them, add to notes, and read names and notes. They **cannot** delete anything or read inside your files.
 
-The skill in [`skills/neuroos`](skills/neuroos/SKILL.md) teaches an assistant when to use which tool.
+The skill in `skills/neuroos` teaches an assistant when to use which tool.
 
-## What leaves your computer
+## Your privacy
 
 Your brain is saved in `database/`. Files you add are not copied: NeuroOS opens them from where they are and keeps only their text for search, in `uploads/`. Pasted pictures and files you edit in the app are kept there too. Back up both folders, and don't delete the originals. NeuroOS only listens on your own computer. These things do go out:
 
@@ -192,20 +207,28 @@ Your brain is saved in `database/`. Files you add are not copied: NeuroOS opens 
 | Song searches | Audius, Apple and Wikidata |
 | What you say to the microphone | Google, when you use Chrome. The Mac app uses Apple's speech recognition |
 
-## How it fits together
+## Languages it is written in
 
-```mermaid
-flowchart LR
-  subgraph computer["Your computer"]
-    ui["Window<br/>ui/"] <--> server["Local server<br/>server.mjs"]
-    server <--> py["Files, search, music, pictures<br/>py/service.py"]
-    server <--> data[("Your brain and files<br/>database/ · uploads/")]
-    term["Terminal, sealed off<br/>terminal.mjs"] <--> shell["Your shell"]
-    mcp["MCP server<br/>mcp.mjs"] <--> server
-  end
-  server <--> ai["AI provider<br/>you choose"]
-  assistants["ChatGPT · Claude · Codex"] <--> mcp
-```
+| Language | Share | What it does here |
+| --- | --- | --- |
+| **JavaScript** | 70% | The map, the chat, the 3D introduction and the local server |
+| **CSS** | 18% | How everything looks, in light and dark |
+| **Python** | 9% | Reads files, searches, and handles music and pictures |
+| **Swift** | 2% | The Mac app |
+| **HTML** | 1% | The page itself |
+| **Batch, PowerShell and Shell** | 1% | Installing and starting the app |
+
+The shares are by file size and rounded.
+
+- The map is drawn with **Canvas**, and the 3D introduction with **WebGL**. There is no React or other framework, and no build step.
+- The server runs on **Node.js** and uses only what comes with it. The Python part also needs no extra packages.
+- Your map is saved as **JSON**. The search index uses **SQLite**.
+- Formulas and diagrams in answers use **KaTeX** and **Mermaid**, loaded from the internet only when an answer needs them.
+- The icons come from **Lucide**.
+
+You can write in any language in your notes and in the chat. The buttons and menus are in English.
+
+## How it fits together
 
 | Folder or file | What is in it |
 | --- | --- |
@@ -217,12 +240,23 @@ flowchart LR
 | `mac/` | The Swift app and its helper |
 | `windows/` | What makes `NeuroOS.exe` |
 | `portable/`, `pack.sh` | Start files and downloads for other computers |
-| `media/` | The pictures and videos on this page |
+| `media/` | Pictures and short videos of the app |
+| `scripts/` | Small tools, such as the one that makes the icons and the light mode |
 | `docs/` | Early design notes |
 
-## If something goes wrong
+## Help
 
-- **It does not open:** go to `http://127.0.0.1:5757` in your browser.
-- **The port is taken:** change `PORT` in `.env`.
-- **Files are not read:** check that `python3 --version` shows 3.9 or newer.
-- **The answer takes long:** Free AI answers once every 45 seconds. A free Groq key is much faster.
+| Problem | Try this |
+| --- | --- |
+| It does not open | Go to `http://127.0.0.1:5757` in your browser |
+| The port is taken | Change `PORT` in the `.env` file |
+| The answer takes long | Free AI answers once every 45 seconds. A free Groq key is much faster |
+| `/make` made only one dot | Describe what you want in a few more words, or choose another AI model |
+| Files are not read | From the source, check that `python3 --version` shows 3.9 or newer |
+| A file says it was moved | Put the original back. NeuroOS opens it from where it was |
+| Dots are far from their domain | Press **Tidy** |
+| The map feels slow | In **Settings**, turn off the stars and the moving lights |
+| Windows says it protected your PC | Choose *More info*, then *Run anyway*. The app is not signed |
+| You do not want the introduction | Turn it off in **Settings**, under **Intro** |
+
+Still stuck? Open the **Issues** tab at the top of this page and say what you did, what happened, and which computer you use. Leave out keys and private notes.

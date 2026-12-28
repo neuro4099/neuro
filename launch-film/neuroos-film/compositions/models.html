@@ -1,0 +1,46 @@
+<template>
+  <style>
+@font-face{font-family:'Caveat';src:url('assets/fonts/caveat.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#5B3DF0;font-family:'Inter',sans-serif;color:#14122B}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.abs{position:absolute}.full{position:absolute;inset:0}
+.big{position:absolute;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.v{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.flood{position:absolute;width:200px;height:200px;border-radius:50%;margin:-100px 0 0 -100px}
+.cam{transform-origin:0 0}.slot{left:0;top:400px;width:1920px;height:330px;overflow:hidden}.sw{left:0;width:1920px;text-align:center;top:24px;color:#fff}
+  </style>
+  <div id="root" data-composition-id="models" data-width="1920" data-height="1080">
+    <div id="md-head" class="big" style="left:0;width:1920px;text-align:center;top:420px;font-size:230px;color:#fff">Choose your AI</div>
+    <div id="md-slot" class="abs slot"><div id="md-w0" class="big sw" data-layout-allow-overlap style="font-size:250px">Claude</div><div id="md-w1" class="big sw" data-layout-allow-overlap style="font-size:250px">GPT</div><div id="md-w2" class="big sw" data-layout-allow-overlap style="font-size:250px">Gemini</div><div id="md-w3" class="big sw" data-layout-allow-overlap style="font-size:230px">Open models</div><div id="md-w4" class="big sw" data-layout-allow-overlap style="font-size:196px">Your own computer</div></div>
+    <div id="md-light" class="full" style="background:#F4F2FD">
+      <div id="md-title" class="big" style="left:960px;top:330px;font-size:150px;line-height:1.02">Start<br>without an<br><span style="color:#5B3DF0">account</span></div>
+      <div id="md-win" class="full cam"><video id="md-v1" class="clip v" muted playsinline src="assets/video/models.mp4" data-start="6.9" data-duration="6.1" data-media-start="0" data-playback-rate="1" data-track-index="1"></video></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#md-head",{scale:.7,opacity:0,filter:"blur(14px)"},{scale:1,opacity:1,filter:"blur(0px)",duration:.4,ease:"expo.out"},.3);
+      tl.to("#md-head",{y:-290,scale:.46,duration:.45,ease:"power3.inOut"},1.5);
+      tl.fromTo("#md-w0",{y:380},{y:0,duration:.26,ease:"expo.out"},1.84);
+      tl.to("#md-w0",{y:-380,duration:.2,ease:"power3.in"},2.41);
+      tl.fromTo("#md-w1",{y:380},{y:0,duration:.26,ease:"expo.out"},2.49);
+      tl.to("#md-w1",{y:-380,duration:.2,ease:"power3.in"},2.91);
+      tl.fromTo("#md-w2",{y:380},{y:0,duration:.26,ease:"expo.out"},2.99);
+      tl.to("#md-w2",{y:-380,duration:.2,ease:"power3.in"},3.81);
+      tl.fromTo("#md-w3",{y:380},{y:0,duration:.26,ease:"expo.out"},3.89);
+      tl.to("#md-w3",{y:-380,duration:.2,ease:"power3.in"},4.96);
+      tl.fromTo("#md-w4",{y:380},{y:0,duration:.26,ease:"expo.out"},5.04);
+      tl.fromTo("#md-light",{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:.5,ease:"power3.inOut"},6.75);
+      tl.fromTo("#md-win",{x:-1508.2,y:901.9,scale:1.22,clipPath:"inset(92px 15px 125px 1310px round 22px)"},{y:-98.1,duration:.7,ease:"expo.out"},7.0);
+      tl.fromTo("#md-title",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:.2},7.5);
+      tl.to("#md-title",{opacity:0,duration:.2},9.15);
+      tl.to("#md-win",{x:-2816.5,y:-235.5,scale:2.35,duration:.75,ease:"power2.inOut"},9.15);
+      tl.to("#md-win",{x:-1771.9,y:-276.0,scale:1.7,duration:.7,ease:"power2.inOut"},11.2);
+      tl.to("#md-win",{x:"-=2200",duration:.36,ease:"power3.in"},12.64);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["models"] = tl;
+    })();
+  </script>
+</template>

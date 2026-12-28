@@ -1,0 +1,44 @@
+<template>
+  <style>
+@font-face{font-family:'Caveat';src:url('assets/fonts/caveat.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#F4F2FD;font-family:'Inter',sans-serif;color:#14122B}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.abs{position:absolute}.full{position:absolute;inset:0}
+.big{position:absolute;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.v{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.flood{position:absolute;width:200px;height:200px;border-radius:50%;margin:-100px 0 0 -100px}
+.cam{transform-origin:0 0}
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1920" data-height="1080">
+    <div id="rv-b" class="full cam"><video id="rv-arrive" class="clip v" muted playsinline src="assets/video/arrive.mp4" data-start="6.5" data-duration="4.4" data-media-start="0" data-playback-rate="1" data-track-index="1"></video></div>
+    <div id="rv-a" class="full cam"><video id="rv-you" class="clip v" muted playsinline src="assets/video/you.mp4" data-start="3.7" data-duration="3.3" data-media-start="0" data-playback-rate="1" data-track-index="2"></video></div>
+    <div id="rv-violet" class="full" style="background:#5B3DF0">
+      <img id="rv-icon" class="abs" src="assets/img/icon.png" alt="" style="left:250px;top:370px;width:250px;height:250px;border-radius:58px;box-shadow:0 0 0 8px rgba(255,255,255,.16)">
+      <div id="rv-name" class="big" style="left:556px;top:374px;font-size:250px;color:#fff" data-var-text="name">Neuro 2.8</div>
+      <div id="rv-sub" class="big" style="left:250px;top:700px;font-size:82px;font-weight:700;letter-spacing:-.035em;color:#fff">Your second brain, as a living map</div>
+    </div>
+    <div id="rv-flood" class="flood" style="left:960px;top:275px;background:#1B6F9C" data-layout-allow-overflow></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#rv-icon",{scale:.2,rotation:-25},{scale:1,rotation:0,duration:.6,ease:"back.out(1.5)"},.05);
+      tl.fromTo("#rv-name",{clipPath:"inset(-10% 100% -20% 0%)",x:-50},{clipPath:"inset(-10% -5% -20% 0%)",x:0,duration:.6,ease:"power4.out"},.55);
+      tl.fromTo("#rv-sub",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:.25,ease:"power2.out"},2.1);
+      tl.to(["#rv-icon","#rv-name","#rv-sub"],{opacity:0,filter:"blur(8px)",duration:.2,stagger:.03},4.15);
+      tl.fromTo("#rv-violet",{clipPath:"circle(1150px at 960px 540px)"},{clipPath:"circle(526px at 960px 540px)",duration:.55,ease:"power3.inOut"},4.15);
+      tl.to("#rv-violet",{opacity:0,duration:.3},4.62);
+      tl.set("#rv-a",{x:-379.5,y:-501.2,scale:1.9},0);
+      tl.set("#rv-b",{x:-4390.4,y:-3624.8,scale:7.6},0);
+      tl.fromTo("#rv-a",{x:-379.5,y:-501.2,scale:1.9},{x:695.6,y:334.5,scale:0.3750,duration:1.3,ease:"power3.inOut",immediateRender:false},6.15);
+      tl.fromTo("#rv-b",{x:-4390.4,y:-3624.8,scale:7.6},{x:-96.0,y:-282.0,scale:1.5,duration:1.3,ease:"power3.inOut",immediateRender:false},6.15);
+      tl.to("#rv-a",{opacity:0,duration:.25},6.62);
+      tl.to("#rv-b",{x:0,y:0,scale:1,duration:1.5,ease:"power2.inOut"},8.3);
+      tl.set("#rv-flood",{x:-256,y:8},0);
+      tl.fromTo("#rv-flood",{scale:0},{scale:24,duration:0.45,ease:"power3.in"},10.42);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["reveal"] = tl;
+    })();
+  </script>
+</template>

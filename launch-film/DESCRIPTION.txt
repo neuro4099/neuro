@@ -1,0 +1,42 @@
+TITLE
+Neuro 2.8: Your Second Brain as a Living Map
+
+DESCRIPTION
+Type one line, like "make a plan to open a bakery", and Neuro 2.8 turns it into a map you can see, connect and ask questions about.
+
+▶ Get it here: https://github.com/sonal389/NEURON-OS
+(On GitHub the project is called NeuroOS.)
+
+What you can do with it:
+• Plan quickly: describe what you want, and the AI makes the first plan on your map
+• See how things connect: drop in a file and it turns into dots, then link them
+• Ask about your own things: answers link to the dots they used
+• Choose your AI: 21 providers, including Claude, OpenAI, Gemini and models on your own computer
+• Start without an account: Free AI needs no key (one answer every 45 seconds)
+• Use fewer apps: notes, tasks, files, charts, music, pictures and a terminal in one window
+• Add dots from ChatGPT, Claude or Codex
+• Undo changes to your map, even a whole plan
+• Keep your map saved on your own computer. Your questions go to the AI you choose
+
+Chapters
+0:00 One idea, too many places
+0:11 Meet Neuro 2.8
+0:22 Plan quickly
+0:37 See how things connect
+0:50 Ask about your own things
+1:00 Choose your AI
+1:13 21 providers, 125 icons, one map
+1:24 Use fewer apps
+1:36 Connect ChatGPT, Claude and Codex
+1:47 Go back in time, go dark, undo
+2:04 Your map, your computer, opening day
+
+Which plan would you make first? Tell me in the comments.
+
+Credits
+Music: "Ambient Uplift" by Soundrider/Dope, https://www.jamendo.com/track/1670557
+Licensed under CC BY 3.0, https://creativecommons.org/licenses/by/3.0/ (shortened and looped)
+Sound effects: Pixabay and Freesound (CC0)
+The voice and the bakery pictures were made with AI. The bakery is an example, and waiting time is cut.
+
+#SecondBrain #AI #Productivity #MindMap #NoteTaking

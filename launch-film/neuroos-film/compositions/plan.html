@@ -1,0 +1,94 @@
+<template>
+  <style>
+@font-face{font-family:'Caveat';src:url('assets/fonts/caveat.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#1B6F9C;font-family:'Inter',sans-serif;color:#14122B}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.abs{position:absolute}.full{position:absolute;inset:0}
+.big{position:absolute;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.v{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.flood{position:absolute;width:200px;height:200px;border-radius:50%;margin:-100px 0 0 -100px}
+.cam{transform-origin:0 0}.win{overflow:hidden;border-radius:26px;box-shadow:0 40px 90px rgba(50,30,130,.28)}
+s{text-decoration:none}
+.bar{left:210px;top:440px;width:1500px;height:200px;border-radius:100px;background:#FBFAFF;box-shadow:0 30px 70px rgba(0,30,60,.35);display:flex;align-items:center;padding-left:76px;font-size:78px;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+.bar b{color:#4A22D9;font:700 74px 'JetBrains Mono',monospace;letter-spacing:-.04em;margin-right:14px}
+.send{position:absolute;right:24px;top:24px;width:152px;height:152px;border-radius:50%;background:#5B3DF0;display:flex;align-items:center;justify-content:center}
+.und{left:210px;top:470px;width:1500px;color:#fff;display:flex;gap:56px;align-items:flex-start}.und p{font-size:92px;font-weight:700;letter-spacing:-.035em;line-height:1.12}
+.ok{flex:none;width:120px;height:120px;border-radius:50%;background:#1FA06E;display:flex;align-items:center;justify-content:center;margin-top:4px}
+  </style>
+  <div id="root" data-composition-id="plan" data-width="1920" data-height="1080">
+    <div id="pl-title" class="big" style="left:0;width:1920px;text-align:center;top:400px;font-size:270px;color:#fff" data-var-text="plan_title">Plan quickly</div>
+    <div id="pl-bar" class="abs bar"><span id="pl-cmd"><b>/make</b> <s id="pl-k0">a</s><s id="pl-k1">&nbsp;</s><s id="pl-k2">p</s><s id="pl-k3">l</s><s id="pl-k4">a</s><s id="pl-k5">n</s><s id="pl-k6">&nbsp;</s><s id="pl-k7">t</s><s id="pl-k8">o</s><s id="pl-k9">&nbsp;</s><s id="pl-k10">o</s><s id="pl-k11">p</s><s id="pl-k12">e</s><s id="pl-k13">n</s><s id="pl-k14">&nbsp;</s><s id="pl-k15">a</s><s id="pl-k16">&nbsp;</s><s id="pl-k17">b</s><s id="pl-k18">a</s><s id="pl-k19">k</s><s id="pl-k20">e</s><s id="pl-k21">r</s><s id="pl-k22">y</s></span><div id="pl-send" class="send"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></div></div>
+    <div id="pl-und" class="abs und"><div id="pl-ok" class="ok"><svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path id="pl-tick" d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" stroke-dasharray="1"/></svg></div><p><s id="pl-w0">They</s> <s id="pl-w1">want</s> <s id="pl-w2">a</s> <s id="pl-w3">practical</s> <s id="pl-w4">plan</s> <s id="pl-w5">for</s> <s id="pl-w6">opening</s> <s id="pl-w7">a</s> <s id="pl-w8">bakery,</s> <s id="pl-w9">from</s> <s id="pl-w10">shaping</s> <s id="pl-w11">the</s> <s id="pl-w12">concept</s> <s id="pl-w13">through</s> <s id="pl-w14">launch.</s></p></div>
+    <div id="pl-light" class="full" style="background:#F4F2FD">
+      <div id="pl-win" class="full cam win"><video id="pl-map" class="clip v" muted playsinline src="assets/video/plan.mp4" data-start="7.0" data-duration="7.7" data-media-start="0" data-playback-rate="1" data-track-index="1"></video></div>
+      <div id="pl-line" class="big" style="left:0;width:1920px;text-align:center;top:908px;font-size:104px">A first plan, in one step</div>
+      <div id="pl-note" class="abs" style="right:100px;top:60px;font-size:30px;font-weight:600;color:#55527A">Waiting time cut</div>
+    </div>
+    <div id="pl-cur" class="abs" style="left:0;top:0"><svg width="84" height="84" viewBox="0 0 24 24"><path d="M5 2.5l13.6 11.2-6.1.9 3.6 6.8-2.9 1.5-3.5-6.9-4.4 4.2z" fill="#14122B" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+    <div id="pl-flood" class="flood" style="left:960px;top:540px;background:#14805A" data-layout-allow-overflow></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#pl-title",{x:-900,opacity:0,skewX:14,filter:"blur(18px)"},{x:0,opacity:1,skewX:0,filter:"blur(0px)",duration:.42,ease:"expo.out"},.25);
+      tl.to("#pl-title",{y:-800,duration:.4,ease:"power3.in"},1.35);
+      tl.fromTo("#pl-bar",{y:700},{y:0,duration:.5,ease:"expo.out"},1.5);
+      tl.fromTo("#pl-k0",{opacity:0},{opacity:1,duration:.01},2.000);
+      tl.fromTo("#pl-k1",{opacity:0},{opacity:1,duration:.01},2.072);
+      tl.fromTo("#pl-k2",{opacity:0},{opacity:1,duration:.01},2.144);
+      tl.fromTo("#pl-k3",{opacity:0},{opacity:1,duration:.01},2.216);
+      tl.fromTo("#pl-k4",{opacity:0},{opacity:1,duration:.01},2.288);
+      tl.fromTo("#pl-k5",{opacity:0},{opacity:1,duration:.01},2.360);
+      tl.fromTo("#pl-k6",{opacity:0},{opacity:1,duration:.01},2.432);
+      tl.fromTo("#pl-k7",{opacity:0},{opacity:1,duration:.01},2.504);
+      tl.fromTo("#pl-k8",{opacity:0},{opacity:1,duration:.01},2.576);
+      tl.fromTo("#pl-k9",{opacity:0},{opacity:1,duration:.01},2.648);
+      tl.fromTo("#pl-k10",{opacity:0},{opacity:1,duration:.01},2.720);
+      tl.fromTo("#pl-k11",{opacity:0},{opacity:1,duration:.01},2.792);
+      tl.fromTo("#pl-k12",{opacity:0},{opacity:1,duration:.01},2.864);
+      tl.fromTo("#pl-k13",{opacity:0},{opacity:1,duration:.01},2.936);
+      tl.fromTo("#pl-k14",{opacity:0},{opacity:1,duration:.01},3.008);
+      tl.fromTo("#pl-k15",{opacity:0},{opacity:1,duration:.01},3.080);
+      tl.fromTo("#pl-k16",{opacity:0},{opacity:1,duration:.01},3.152);
+      tl.fromTo("#pl-k17",{opacity:0},{opacity:1,duration:.01},3.224);
+      tl.fromTo("#pl-k18",{opacity:0},{opacity:1,duration:.01},3.296);
+      tl.fromTo("#pl-k19",{opacity:0},{opacity:1,duration:.01},3.368);
+      tl.fromTo("#pl-k20",{opacity:0},{opacity:1,duration:.01},3.440);
+      tl.fromTo("#pl-k21",{opacity:0},{opacity:1,duration:.01},3.512);
+      tl.fromTo("#pl-k22",{opacity:0},{opacity:1,duration:.01},3.584);
+      tl.fromTo("#pl-cur",{x:1980,y:980},{x:1600,y:528,duration:.75,ease:"power3.inOut"},3.15);
+      tl.to("#pl-cur",{scale:.82,duration:.07,yoyo:true,repeat:1},3.96);
+      tl.to("#pl-send",{scale:.86,duration:.07,yoyo:true,repeat:1},3.97);
+      tl.to("#pl-cur",{x:2000,y:760,duration:.4,ease:"power3.in"},4.25);
+      tl.to("#pl-bar",{y:-300,scale:.62,duration:.55,ease:"power3.inOut"},4.15);
+      tl.fromTo("#pl-ok",{scale:0},{scale:1,duration:.35,ease:"back.out(1.6)"},4.6);
+      tl.fromTo("#pl-tick",{strokeDashoffset:1},{strokeDashoffset:0,duration:.25,ease:"power2.out"},4.75);
+      tl.fromTo("#pl-w0",{opacity:.0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13},4.850);
+      tl.fromTo("#pl-w1",{opacity:.0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13},4.955);
+      tl.fromTo("#pl-w2",{opacity:.0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13},5.060);
+      tl.fromTo("#pl-w3",{opacity:.0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13},5.165);
+      tl.fromTo("#pl-w4",{opacity:.0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13},5.270);
+      tl.fromTo("#pl-w5",{opacity:.0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13},5.375);
+      tl.fromTo("#pl-w6",{opacity:.0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13},5.480);
+      tl.fromTo("#pl-w7",{opacity:.0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13},5.585);
+      tl.fromTo("#pl-w8",{opacity:.0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13},5.690);
+      tl.fromTo("#pl-w9",{opacity:.0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13},5.795);
+      tl.fromTo("#pl-w10",{opacity:.0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13},5.900);
+      tl.fromTo("#pl-w11",{opacity:.0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13},6.005);
+      tl.fromTo("#pl-w12",{opacity:.0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13},6.110);
+      tl.fromTo("#pl-w13",{opacity:.0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13},6.215);
+      tl.fromTo("#pl-w14",{opacity:.0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:.13},6.320);
+      tl.fromTo("#pl-light",{clipPath:"circle(0px at 960px 540px)"},{clipPath:"circle(1150px at 960px 540px)",duration:.5,ease:"power3.inOut"},7.0);
+      tl.fromTo("#pl-win",{x:-236.8,y:-405.2,scale:1.7},{x:-60.8,y:-266.2,scale:1.45,duration:2.9,ease:"sine.inOut"},7.0);
+      tl.to("#pl-win",{x:192.0,y:24,scale:0.8,duration:.9,ease:"power2.inOut"},9.9);
+      tl.fromTo("#pl-line",{y:200},{y:0,duration:.55,ease:"expo.out"},10.75);
+      tl.fromTo("#pl-note",{opacity:0},{opacity:1,duration:.25},7.6);
+      tl.to("#pl-note",{opacity:0,duration:.2},9.9);
+      tl.set("#pl-flood",{x:-64,y:-70},0);
+      tl.fromTo("#pl-flood",{scale:0},{scale:24,duration:0.45,ease:"power3.in"},14.24);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["plan"] = tl;
+    })();
+  </script>
+</template>

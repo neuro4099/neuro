@@ -1,0 +1,33 @@
+<template>
+  <style>
+@font-face{font-family:'Caveat';src:url('assets/fonts/caveat.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#F4F2FD;font-family:'Inter',sans-serif;color:#14122B}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.abs{position:absolute}.full{position:absolute;inset:0}
+.big{position:absolute;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.v{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.flood{position:absolute;width:200px;height:200px;border-radius:50%;margin:-100px 0 0 -100px}
+.cam{transform-origin:0 0}.win{overflow:hidden;border-radius:26px;box-shadow:0 40px 90px rgba(20,10,60,.35)}.mask{left:0;top:896px;width:1920px;height:160px;overflow:hidden}.ln{left:0;width:1920px;text-align:center;top:12px;font-size:112px}
+  </style>
+  <div id="root" data-composition-id="time" data-width="1920" data-height="1080">
+    <div id="tm-dark" class="full" style="background:#0B0A1F"></div>
+    <div id="tm-win" class="full cam win"><video id="tm-v1" class="clip v" muted playsinline src="assets/video/grow.mp4" data-start="0.0" data-duration="3.25" data-media-start="0" data-playback-rate="1" data-track-index="1"></video><video id="tm-v2" class="clip v" muted playsinline src="assets/video/stalk.mp4" data-start="3.25" data-duration="2.95" data-media-start="0.0" data-playback-rate="1" data-track-index="2"></video><video id="tm-v3" class="clip v" muted playsinline src="assets/video/dark.mp4" data-start="6.2" data-duration="2.4" data-media-start="0" data-playback-rate="1" data-track-index="3"></video></div>
+    <div class="abs mask"><div id="tm-l0" class="big ln">Go back in time</div><div id="tm-l1" class="big ln">Hide the dots</div><div id="tm-l2" class="big ln" style="color:#fff">Go dark</div></div>
+    <div id="tm-flood" class="flood" style="left:796px;top:680px;background:#B23A6E" data-layout-allow-overflow></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#tm-win",{x:192,y:1180,scale:.8},{y:24,duration:.5,ease:"expo.out"},0);
+      tl.fromTo("#tm-l0",{y:200},{y:0,duration:.5,ease:"expo.out"},.3); tl.to("#tm-l0",{y:-200,duration:.28,ease:"power3.in"},3.0);
+      tl.fromTo("#tm-l1",{y:200},{y:0,duration:.5,ease:"expo.out"},3.25); tl.to("#tm-l1",{y:-200,duration:.28,ease:"power3.in"},5.85);
+      tl.fromTo("#tm-l2",{y:200},{y:0,duration:.5,ease:"expo.out"},6.15); tl.to("#tm-l2",{y:200,duration:.25,ease:"power3.in"},7.2);
+      tl.set("#tm-dark",{opacity:0},0); tl.to("#tm-dark",{opacity:1,duration:.45,ease:"power1.inOut"},6.4);
+      tl.to("#tm-win",{x:0,y:0,scale:1,borderRadius:0,duration:.85,ease:"power2.inOut"},7.2);
+      tl.fromTo("#tm-flood",{scale:0},{scale:24,duration:0.45,ease:"power3.in"},8.14);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["time"] = tl;
+    })();
+  </script>
+</template>

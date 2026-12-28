@@ -1,0 +1,44 @@
+<template>
+  <style>
+@font-face{font-family:'Caveat';src:url('assets/fonts/caveat.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#14805A;font-family:'Inter',sans-serif;color:#14122B}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.abs{position:absolute}.full{position:absolute;inset:0}
+.big{position:absolute;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.v{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.flood{position:absolute;width:200px;height:200px;border-radius:50%;margin:-100px 0 0 -100px}
+.cam{transform-origin:0 0;overflow:hidden}
+  </style>
+  <div id="root" data-composition-id="connect" data-width="1920" data-height="1080">
+    <div id="cn-t1" class="big" style="left:150px;top:210px;font-size:196px;color:#fff">See how things</div>
+    <div id="cn-t2" class="big" style="right:150px;top:640px;font-size:270px;color:#fff">connect</div>
+    <svg id="cn-svg" class="full" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none"><path id="cn-path" d="M1560 330C1810 470 1750 560 1330 545S655 600 680 800" stroke="#A9F0CF" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/><circle id="cn-c1" cx="1560" cy="330" r="30" fill="#fff"/><circle id="cn-c2" cx="680" cy="800" r="30" fill="#fff"/></svg>
+    <div id="cn-light" class="full" style="background:#F4F2FD">
+      <div id="cn-w3" class="full cam"><video id="cn-v3" class="clip v" muted playsinline src="assets/video/connect.mp4" data-start="5.95" data-duration="7.55" data-media-start="0" data-playback-rate="1" data-track-index="1"></video></div>
+      <div id="cn-w2" class="full cam"><video id="cn-v2" class="clip v" muted playsinline src="assets/video/read.mp4" data-start="4.15" data-duration="1.8" data-media-start="0.2" data-playback-rate="1" data-track-index="2"></video></div>
+      <div id="cn-w1" class="full cam"><video id="cn-v1" class="clip v" muted playsinline src="assets/video/drop.mp4" data-start="1.95" data-duration="2.2" data-media-start="0" data-playback-rate="1" data-track-index="3"></video></div>
+      <div id="cn-line" class="big" style="left:225px;top:655px;font-size:88px;line-height:1.02;color:#14122B">A line<br>you can see</div>
+    </div>
+    <div id="cn-flood" class="flood" style="left:780px;top:549px;background:#F5B82E" data-layout-allow-overflow></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cn-t1",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:.2},.3);
+      tl.fromTo("#cn-c1",{scale:0,transformOrigin:"50% 50%"},{scale:1,duration:.3,ease:"back.out(2)"},.6);
+      tl.fromTo("#cn-path",{strokeDashoffset:1},{strokeDashoffset:0,duration:.6,ease:"power2.inOut"},.7);
+      tl.fromTo("#cn-c2",{scale:0,transformOrigin:"50% 50%"},{scale:1,duration:.3,ease:"back.out(2)"},1.2);
+      tl.fromTo("#cn-t2",{opacity:0,x:-60,filter:"blur(10px)"},{opacity:1,x:0,filter:"blur(0px)",duration:.25,ease:"power3.out"},1.2);
+      tl.fromTo("#cn-light",{clipPath:"circle(0px at 680px 800px)"},{clipPath:"circle(1500px at 680px 800px)",duration:.4,ease:"power3.in"},1.98);
+      tl.fromTo("#cn-w1",{x:-19.2,y:-330.4,scale:1.36},{...{x:-180.0,y:-495.0,scale:1.5},duration:1.9,ease:"power2.inOut"},2.0);
+      tl.fromTo("#cn-w2",{x:-135.9,y:-452.0,scale:1.55},{...{x:-418.6,y:-805.5,scale:1.95},duration:.8,ease:"power2.inOut"},4.1);
+      tl.fromTo("#cn-w3",{x:-959.0,y:-220.0,scale:1.9},{...{x:-1266.0,y:-363.0,scale:2.1},duration:2.2,ease:"power2.inOut"},6.4);
+      tl.to("#cn-w3",{x:0,y:0,scale:1,duration:1.1,ease:"power2.inOut"},9.3);
+      tl.fromTo("#cn-line",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:.2},10.3);
+      tl.fromTo("#cn-flood",{scale:0},{scale:24,duration:0.45,ease:"power3.in"},13.04);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["connect"] = tl;
+    })();
+  </script>
+</template>

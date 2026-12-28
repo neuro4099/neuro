@@ -1,0 +1,34 @@
+<template>
+  <style>
+@font-face{font-family:'Caveat';src:url('assets/fonts/caveat.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#F5B82E;font-family:'Inter',sans-serif;color:#14122B}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.abs{position:absolute}.full{position:absolute;inset:0}
+.big{position:absolute;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.v{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.flood{position:absolute;width:200px;height:200px;border-radius:50%;margin:-100px 0 0 -100px}
+.cam{transform-origin:0 0}
+  </style>
+  <div id="root" data-composition-id="ask" data-width="1920" data-height="1080">
+    <div id="as-title" class="big" style="left:120px;top:300px;font-size:176px;line-height:1.0;color:#14122B">Ask about<br>your own<br>things</div>
+    <div id="as-light" class="full" style="background:#F4F2FD"></div>
+    <div id="as-win" class="full cam"><video id="as-q" class="clip v" muted playsinline src="assets/video/ask-q.mp4" data-start="1.85" data-duration="2.25" data-media-start="0" data-playback-rate="1" data-track-index="1"></video><video id="as-a" class="clip v" muted playsinline src="assets/video/ask-a.mp4" data-start="4.1" data-duration="5.9" data-media-start="0.1" data-playback-rate="1" data-track-index="2"></video></div>
+    <div id="as-flood" class="flood" style="left:806px;top:378px;background:#5B3DF0" data-layout-allow-overflow></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#as-title",{clipPath:"inset(0% 0% 100% 0%)",y:60},{clipPath:"inset(-5% -5% -10% -5%)",y:0,duration:.6,ease:"expo.out"},.3);
+      tl.set("#as-light",{opacity:0},0);
+      tl.fromTo("#as-win",{x:513.1,y:-82.4,scale:1.19,clipPath:"inset(92px 15px 125px 1310px round 22px)"},{x:-436.9,duration:.65,ease:"expo.out"},1.85);
+      tl.to("#as-win",{x:-2160.0,y:-435.0,scale:1.95,duration:.7,ease:"power2.inOut"},4.5);
+      tl.to("#as-title",{opacity:0,duration:.25},4.5);
+      tl.to("#as-win",{x:0,y:0,scale:1,duration:.9,ease:"power2.inOut"},6.9);
+      tl.to("#as-win",{clipPath:"inset(0px 0px 0px 0px round 0px)",duration:.75,ease:"power2.inOut"},7.05);
+      tl.fromTo("#as-flood",{scale:0},{scale:24,duration:0.45,ease:"power3.in"},9.54);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["ask"] = tl;
+    })();
+  </script>
+</template>

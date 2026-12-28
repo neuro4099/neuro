@@ -1,0 +1,62 @@
+<template>
+  <style>
+@font-face{font-family:'Caveat';src:url('assets/fonts/caveat.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#F4F2FD;font-family:'Inter',sans-serif;color:#14122B}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.abs{position:absolute}.full{position:absolute;inset:0}
+.big{position:absolute;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.v{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.flood{position:absolute;width:200px;height:200px;border-radius:50%;margin:-100px 0 0 -100px}
+.cam{transform-origin:0 0}.card{left:0;top:0;width:500px;height:726px;border-radius:24px;overflow:hidden;background:#F4F2FD;box-shadow:0 26px 60px rgba(50,30,130,.34);border:2px solid #C9BFF8;transform-origin:0 0}.card img{width:100%;display:block}
+  </style>
+  <div id="root" data-composition-id="apps" data-width="1920" data-height="1080">
+    <div id="ap-win" class="full cam"><img id="ap-still" class="v" src="assets/img/task-a0.jpg" alt=""><video id="ap-v1" class="clip v" muted playsinline src="assets/video/task-a.mp4" data-start="7.05" data-duration="1.7" data-media-start="0" data-playback-rate="1" data-track-index="1"></video><video id="ap-v2" class="clip v" muted playsinline src="assets/video/task-b.mp4" data-start="8.75" data-duration="3.75" data-media-start="0" data-playback-rate="1" data-track-index="2"></video></div>
+    <div id="ap-cover" class="full" style="background:#F4F2FD"></div>
+    <div id="ap-title" class="big" style="left:0;width:1920px;text-align:center;top:410px;font-size:240px">Use <span style="color:#5B3DF0">fewer</span> apps</div>
+    <div id="ap-notes" class="abs card"><img src="assets/img/panel-notes.png" alt="notes"></div>
+    <div id="ap-tasks" class="abs card"><img src="assets/img/panel-tasks.png" alt="tasks"></div>
+    <div id="ap-files" class="abs card"><img src="assets/img/panel-files.png" alt="files"></div>
+    <div id="ap-charts" class="abs card"><img src="assets/img/panel-charts.png" alt="charts"></div>
+    <div id="ap-music" class="abs card"><img src="assets/img/panel-music.png" alt="music"></div>
+    <div id="ap-tools" class="abs card"><img src="assets/img/panel-tools.png" alt="tools"></div>
+    <div id="ap-terminal" class="abs card"><img src="assets/img/panel-terminal.png" alt="terminal"></div>
+    <div id="ap-flood" class="flood" style="left:960px;top:540px;background:#F5B82E" data-layout-allow-overflow></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ap-title",{x:1500,filter:"blur(16px)"},{x:0,filter:"blur(0px)",duration:.5,ease:"expo.out"},.02);
+      tl.to("#ap-title",{y:-860,duration:.38,ease:"power3.in"},1.5);
+      tl.fromTo("#ap-notes",{x:595,y:1250,rotation:15},{x:95,y:256,rotation:-9,duration:.5,ease:"expo.out"},1.85);
+      tl.to("#ap-notes",{x:1310,y:92,rotation:0,scale:1.19,duration:.5,ease:"power3.inOut"},6.15);
+      tl.to("#ap-notes",{opacity:0,duration:.2},6.75);
+      tl.fromTo("#ap-tasks",{x:800,y:1250,rotation:18},{x:300,y:211,rotation:-6,duration:.5,ease:"expo.out"},2.35);
+      tl.to("#ap-tasks",{x:1310,y:92,rotation:0,scale:1.19,duration:.5,ease:"power3.inOut"},6.18);
+      tl.to("#ap-tasks",{opacity:0,duration:.2},6.75);
+      tl.fromTo("#ap-files",{x:1005,y:1250,rotation:21},{x:505,y:184,rotation:-3,duration:.5,ease:"expo.out"},3.1);
+      tl.to("#ap-files",{x:1310,y:92,rotation:0,scale:1.19,duration:.5,ease:"power3.inOut"},6.21);
+      tl.to("#ap-files",{opacity:0,duration:.2},6.75);
+      tl.fromTo("#ap-charts",{x:1210,y:1250,rotation:24},{x:710,y:175,rotation:0,duration:.5,ease:"expo.out"},3.4);
+      tl.to("#ap-charts",{x:1310,y:92,rotation:0,scale:1.19,duration:.5,ease:"power3.inOut"},6.24);
+      tl.to("#ap-charts",{opacity:0,duration:.2},6.75);
+      tl.fromTo("#ap-music",{x:1415,y:1250,rotation:27},{x:915,y:184,rotation:3,duration:.5,ease:"expo.out"},4.0);
+      tl.to("#ap-music",{x:1310,y:92,rotation:0,scale:1.19,duration:.5,ease:"power3.inOut"},6.27);
+      tl.to("#ap-music",{opacity:0,duration:.2},6.75);
+      tl.fromTo("#ap-tools",{x:1620,y:1250,rotation:30},{x:1120,y:211,rotation:6,duration:.5,ease:"expo.out"},4.5);
+      tl.to("#ap-tools",{x:1310,y:92,rotation:0,scale:1.19,duration:.5,ease:"power3.inOut"},6.30);
+      tl.to("#ap-tools",{opacity:0,duration:.2},6.75);
+      tl.fromTo("#ap-terminal",{x:1825,y:1250,rotation:33},{x:1325,y:256,rotation:9,duration:.5,ease:"expo.out"},5.35);
+      tl.to("#ap-terminal",{x:1310,y:92,rotation:0,scale:1.19,duration:.5,ease:"power3.inOut"},6.33);
+      tl.to("#ap-terminal",{opacity:0,duration:.2},6.75);
+      tl.to("#ap-cover",{opacity:0,duration:.35},6.4);
+      tl.fromTo("#ap-win",{x:0,y:0,scale:1},{...{x:-192.0,y:12.0,scale:1.6},duration:.7,ease:"power2.inOut"},6.75);
+      tl.to("#ap-win",{...{x:-206.5,y:-681.0,scale:1.65},duration:.45,ease:"power3.inOut"},8.35);
+      tl.to("#ap-win",{...{x:0.0,y:0.0,scale:1.0},duration:.75,ease:"power2.inOut"},11.15);
+      tl.set("#ap-flood",{x:120,y:160},0);
+      tl.fromTo("#ap-flood",{scale:0},{scale:24,duration:0.45,ease:"power3.in"},12.04);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["apps"] = tl;
+    })();
+  </script>
+</template>

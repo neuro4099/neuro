@@ -1,0 +1,98 @@
+<template>
+  <style>
+@font-face{font-family:'Caveat';src:url('assets/fonts/caveat.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#5a3a1c;font-family:'Inter',sans-serif;color:#14122B}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.abs{position:absolute}.full{position:absolute;inset:0}
+.big{position:absolute;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.v{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.flood{position:absolute;width:200px;height:200px;border-radius:50%;margin:-100px 0 0 -100px}
+.napkin{left:500px;top:210px;width:920px;height:660px;background:#FBFAF6;border-radius:10px;box-shadow:0 26px 50px rgba(20,10,0,.5),inset 0 0 0 14px #F1EEE4,inset 0 0 0 16px #DDD8C9;display:flex;align-items:center;justify-content:center}
+.napkin:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:linear-gradient(90deg,#d9d4c5,#fff)}
+.napkin span{position:relative;font:700 210px/.86 'Caveat',cursive;color:#22306E;text-align:center}
+.mail,.receipt,.folder,.st{box-shadow:0 24px 44px rgba(20,10,0,.48)}
+.mail{background:#fff;border-radius:6px;padding:54px;border-top:16px solid #2F6FD0}
+.mail b,.sheet b{display:block;font-size:64px;font-weight:800;letter-spacing:-.03em;margin-bottom:14px}.mail em{display:block;font:500 30px 'Inter';color:#5a5870;margin:6px 0}
+hr{border:0;border-top:3px dashed #c9c5d6;margin:22px 0!important}
+.mail i,.sheet i{display:block;height:13px;border-radius:6px;background:#E4E1EE;margin:17px 0!important}
+.mail p{font-size:36px;font-weight:600;margin-top:20px!important}.mail .r{font-size:72px;font-weight:800;letter-spacing:-.03em;margin-top:2px!important}
+.folder{background:#D9B36A;border-radius:10px 26px 14px 14px}.folder .tab{position:absolute;left:0;top:-62px;height:70px;width:330px;background:#D9B36A;border-radius:18px 18px 0 0;font-size:42px;font-weight:700;color:#4a3308;padding:14px 34px}
+.sheet{position:absolute;left:46px;right:60px;top:40px;bottom:150px;background:#fff;padding:40px 46px;border-radius:4px}
+.folder:after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;background:#E6C380;border-radius:0 0 14px 14px;box-shadow:0 -6px 14px rgba(70,40,0,.22)}
+.receipt{background:#FCFBF7;padding:44px 40px;font:500 34px/1.5 'JetBrains Mono',monospace;color:#37343f}.receipt b{display:block;text-align:center;font-size:46px;letter-spacing:.06em}
+.receipt u{display:block;text-decoration:none;font:700 92px/.92 'Caveat',cursive;color:#B4233F;margin-top:20px}
+.st{display:flex;align-items:center;justify-content:center;text-align:center;font:700 92px/.95 'Caveat',cursive;color:#2b2410;padding:20px}
+.y{background:#FFE27A}.p{background:#FFB3C7}.g{background:#B9EBC4}.bigst{font-size:168px;line-height:.9}
+.dot{left:920px;top:500px;width:80px;height:80px;border-radius:50%;border:6px solid #fff}
+  </style>
+  <div id="root" data-composition-id="bench" data-width="1920" data-height="1080">
+    <div id="bn-stage" class="full"><img id="bn-bg" class="v" src="assets/img/bench.jpg" alt="">
+      <div id="bn-napkin" class="abs napkin"><span data-layout-allow-overlap>open a<br>bakery</span></div>
+      <div id="bn-quote" class="abs mail" data-layout-allow-overlap style="left:1130px;top:110px;width:600px;height:740px"><b>Oven quote</b><em>From: Northside Ovens</em><em>To: you</em><hr><i style="width:100%"></i><i style="width:86%"></i><i style="width:94%"></i><i style="width:70%"></i><i style="width:90%"></i><p>Deck oven, 3 decks</p><p class="r">8,400</p></div>
+      <div id="bn-permit" class="abs folder" data-layout-allow-overlap style="left:120px;top:330px;width:820px;height:620px"><span class="tab">Permits</span><div class="sheet"><b>Permit form</b><i style="width:100%"></i><i style="width:86%"></i><i style="width:94%"></i><i style="width:70%"></i></div></div>
+      <div id="bn-receipt" class="abs receipt" data-layout-allow-overlap style="left:900px;top:250px;width:400px;height:700px"><b>RECEIPT</b><p>Flour 5 kg</p><p>Butter 2 kg</p><p>Coffee</p><hr><u>Morning Crumb?</u></div>
+      <div id="bn-s1" class="abs st y" data-layout-allow-overlap style="left:250px;top:90px;width:380px;height:360px">call the landlord</div>
+      <div id="bn-s2" class="abs st p" data-layout-allow-overlap style="left:1380px;top:560px;width:360px;height:340px">yeast??</div>
+      <div id="bn-s3" class="abs st g" data-layout-allow-overlap style="left:640px;top:640px;width:370px;height:350px">door: 90 cm</div>
+      <div id="bn-s4" class="abs st y bigst" data-layout-allow-overlap style="left:600px;top:230px;width:760px;height:620px">Now where<br>did I put it?</div>
+    </div>
+    <div id="bn-d0" class="abs dot" style="background:#8B7CFF"></div>
+    <div id="bn-d1" class="abs dot" style="background:#2F9FD0"></div>
+    <div id="bn-d2" class="abs dot" style="background:#1FA06E"></div>
+    <div id="bn-d3" class="abs dot" style="background:#D59A12"></div>
+    <div id="bn-d4" class="abs dot" style="background:#E0B94A"></div>
+    <div id="bn-d5" class="abs dot" style="background:#D8568C"></div>
+    <div id="bn-d6" class="abs dot" style="background:#4FB58A"></div>
+    <div id="bn-d7" class="abs dot" style="background:#7A5AF8"></div>
+    <div id="bn-flood" class="flood" style="left:960px;top:540px;background:#5B3DF0" data-layout-allow-overflow></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#bn-napkin",{scale:1.16,rotation:-9,y:-40},{scale:1,rotation:-4,y:0,duration:.3,ease:"power3.in"},0);
+      tl.fromTo("#bn-stage",{scale:1.02},{scale:1,duration:.35,ease:"power3.out"},.3);
+      tl.fromTo("#bn-quote",{scale:1.5,rotation:17,y:-120,opacity:0},{scale:1,rotation:7,y:0,duration:.26,ease:"power3.in"},2.49).fromTo("#bn-quote",{opacity:0},{opacity:1,duration:.08,immediateRender:false},2.49);
+      tl.fromTo("#bn-stage",{scale:1.018},{scale:1,duration:.3,ease:"power3.out",immediateRender:false},2.75);
+      tl.fromTo("#bn-permit",{scale:1.5,rotation:4,y:-120,opacity:0},{scale:1,rotation:-6,y:0,duration:.26,ease:"power3.in"},4.34).fromTo("#bn-permit",{opacity:0},{opacity:1,duration:.08,immediateRender:false},4.34);
+      tl.fromTo("#bn-stage",{scale:1.018},{scale:1,duration:.3,ease:"power3.out",immediateRender:false},4.6);
+      tl.fromTo("#bn-receipt",{scale:1.5,rotation:-1,y:-120,opacity:0},{scale:1,rotation:-11,y:0,duration:.26,ease:"power3.in"},7.24).fromTo("#bn-receipt",{opacity:0},{opacity:1,duration:.08,immediateRender:false},7.24);
+      tl.fromTo("#bn-stage",{scale:1.018},{scale:1,duration:.3,ease:"power3.out",immediateRender:false},7.5);
+      tl.fromTo("#bn-s1",{scale:1.5,rotation:2,y:-120,opacity:0},{scale:1,rotation:-8,y:0,duration:.26,ease:"power3.in"},8.09).fromTo("#bn-s1",{opacity:0},{opacity:1,duration:.08,immediateRender:false},8.09);
+      tl.fromTo("#bn-stage",{scale:1.018},{scale:1,duration:.3,ease:"power3.out",immediateRender:false},8.35);
+      tl.fromTo("#bn-s2",{scale:1.5,rotation:20,y:-120,opacity:0},{scale:1,rotation:10,y:0,duration:.26,ease:"power3.in"},8.44).fromTo("#bn-s2",{opacity:0},{opacity:1,duration:.08,immediateRender:false},8.44);
+      tl.fromTo("#bn-stage",{scale:1.018},{scale:1,duration:.3,ease:"power3.out",immediateRender:false},8.7);
+      tl.fromTo("#bn-s3",{scale:1.5,rotation:14,y:-120,opacity:0},{scale:1,rotation:4,y:0,duration:.26,ease:"power3.in"},8.74).fromTo("#bn-s3",{opacity:0},{opacity:1,duration:.08,immediateRender:false},8.74);
+      tl.fromTo("#bn-stage",{scale:1.018},{scale:1,duration:.3,ease:"power3.out",immediateRender:false},9.0);
+      tl.fromTo("#bn-s4",{scale:1.5,rotation:7,y:-120,opacity:0},{scale:1,rotation:-3,y:0,duration:.26,ease:"power3.in"},8.99).fromTo("#bn-s4",{opacity:0},{opacity:1,duration:.08,immediateRender:false},8.99);
+      tl.fromTo("#bn-stage",{scale:1.018},{scale:1,duration:.3,ease:"power3.out",immediateRender:false},9.25);
+      tl.to("#bn-napkin",{scale:.08,opacity:0,duration:.34,ease:"power3.in"},10.30);
+      tl.fromTo("#bn-d0",{x:0,y:0,scale:0},{scale:1.5,duration:.16,ease:"back.out(1.6)"},10.56);
+      tl.to("#bn-d0",{x:0,y:0,scale:1,duration:.34,ease:"power3.in"},10.76);
+      tl.to("#bn-quote",{scale:.08,opacity:0,duration:.34,ease:"power3.in"},10.34);
+      tl.fromTo("#bn-d1",{x:470,y:-60,scale:0},{scale:1.5,duration:.16,ease:"back.out(1.6)"},10.60);
+      tl.to("#bn-d1",{x:0,y:0,scale:1,duration:.34,ease:"power3.in"},10.80);
+      tl.to("#bn-permit",{scale:.08,opacity:0,duration:.34,ease:"power3.in"},10.38);
+      tl.fromTo("#bn-d2",{x:-430,y:100,scale:0},{scale:1.5,duration:.16,ease:"back.out(1.6)"},10.64);
+      tl.to("#bn-d2",{x:0,y:0,scale:1,duration:.34,ease:"power3.in"},10.84);
+      tl.to("#bn-receipt",{scale:.08,opacity:0,duration:.34,ease:"power3.in"},10.42);
+      tl.fromTo("#bn-d3",{x:140,y:60,scale:0},{scale:1.5,duration:.16,ease:"back.out(1.6)"},10.68);
+      tl.to("#bn-d3",{x:0,y:0,scale:1,duration:.34,ease:"power3.in"},10.88);
+      tl.to("#bn-s1",{scale:.08,opacity:0,duration:.34,ease:"power3.in"},10.46);
+      tl.fromTo("#bn-d4",{x:-520,y:-270,scale:0},{scale:1.5,duration:.16,ease:"back.out(1.6)"},10.72);
+      tl.to("#bn-d4",{x:0,y:0,scale:1,duration:.34,ease:"power3.in"},10.92);
+      tl.to("#bn-s2",{scale:.08,opacity:0,duration:.34,ease:"power3.in"},10.50);
+      tl.fromTo("#bn-d5",{x:600,y:190,scale:0},{scale:1.5,duration:.16,ease:"back.out(1.6)"},10.76);
+      tl.to("#bn-d5",{x:0,y:0,scale:1,duration:.34,ease:"power3.in"},10.96);
+      tl.to("#bn-s3",{scale:.08,opacity:0,duration:.34,ease:"power3.in"},10.54);
+      tl.fromTo("#bn-d6",{x:-135,y:275,scale:0},{scale:1.5,duration:.16,ease:"back.out(1.6)"},10.80);
+      tl.to("#bn-d6",{x:0,y:0,scale:1,duration:.34,ease:"power3.in"},11.00);
+      tl.to("#bn-s4",{scale:.08,opacity:0,duration:.34,ease:"power3.in"},10.58);
+      tl.fromTo("#bn-d7",{x:20,y:0,scale:0},{scale:1.5,duration:.16,ease:"back.out(1.6)"},10.84);
+      tl.to("#bn-d7",{x:0,y:0,scale:1,duration:.34,ease:"power3.in"},11.04);
+      tl.fromTo("#bn-flood",{scale:0},{scale:24,duration:0.36,ease:"power3.in"},11.02);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["bench"] = tl;
+    })();
+  </script>
+</template>

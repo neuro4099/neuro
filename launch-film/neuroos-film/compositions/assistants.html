@@ -1,0 +1,58 @@
+<template>
+  <style>
+@font-face{font-family:'Caveat';src:url('assets/fonts/caveat.woff2') format('woff2');font-weight:700}
+#root{position:absolute;inset:0;overflow:hidden;background:#F5B82E;font-family:'Inter',sans-serif;color:#14122B}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.abs{position:absolute}.full{position:absolute;inset:0}
+.big{position:absolute;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.v{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.flood{position:absolute;width:200px;height:200px;border-radius:50%;margin:-100px 0 0 -100px}
+.cam{transform-origin:0 0}.win{overflow:hidden;border-radius:26px;box-shadow:0 40px 90px rgba(50,30,130,.28)}s{text-decoration:none}.say{left:210px;top:330px;width:1500px;height:420px;border-radius:70px 70px 16px 70px;background:#14122B;color:#fff;display:flex;align-items:center;padding:0 90px}.say p{font-size:118px;font-weight:700;letter-spacing:-.04em;line-height:1.08}
+  </style>
+  <div id="root" data-composition-id="assistants" data-width="1920" data-height="1080">
+    <svg id="at-svg" class="full" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" stroke="#14122B" stroke-width="14" stroke-linecap="round"><path id="at-p0" d="M1010 250C1260 250 1200 540 1400 540" pathLength="1" stroke-dasharray="1"/><path id="at-p1" d="M800 540H1400" pathLength="1" stroke-dasharray="1"/><path id="at-p2" d="M770 830C1180 830 1200 540 1400 540" pathLength="1" stroke-dasharray="1"/></svg>
+    <div id="at-n0" class="big" style="left:130px;top:155px;font-size:190px">ChatGPT</div><div id="at-n1" class="big" style="left:130px;top:445px;font-size:190px">Claude</div><div id="at-n2" class="big" style="left:130px;top:735px;font-size:190px">Codex</div>
+    <img id="at-icon" class="abs" src="assets/img/icon.png" alt="" style="left:1390px;top:350px;width:380px;height:380px;border-radius:88px;box-shadow:0 30px 60px rgba(90,60,0,.35)">
+    <div id="at-say" class="abs say"><p><s id="at-w0">Add</s> <s id="at-w1">“free</s> <s id="at-w2">coffee</s> <s id="at-w3">on</s> <s id="at-w4">day</s> <s id="at-w5">one”</s> <s id="at-w6">to</s> <s id="at-w7">my</s> <s id="at-w8">brain</s></p></div>
+    <div id="at-light" class="full" style="background:#F4F2FD"><div id="at-win" class="full cam win"><video id="at-v" class="clip v" muted playsinline src="assets/video/assist.mp4" data-start="6.7" data-duration="4.3" data-media-start="0" data-playback-rate="1" data-track-index="1"></video></div>
+      <div id="at-line" class="big" style="left:0;width:1920px;text-align:center;top:908px;font-size:104px">They can add. They <span style="color:#5B3DF0">can’t delete</span></div></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#at-n0",{x:-1100,filter:"blur(14px)"},{x:0,filter:"blur(0px)",duration:.5,ease:"expo.out"},1.10);
+      tl.fromTo("#at-p0",{strokeDashoffset:1},{strokeDashoffset:0,duration:.5,ease:"power2.inOut"},3.75);
+      tl.set("#at-p0",{opacity:0},0);
+      tl.to("#at-p0",{opacity:1,duration:.02},3.75);
+      tl.fromTo("#at-n1",{x:-1100,filter:"blur(14px)"},{x:0,filter:"blur(0px)",duration:.5,ease:"expo.out"},1.90);
+      tl.fromTo("#at-p1",{strokeDashoffset:1},{strokeDashoffset:0,duration:.5,ease:"power2.inOut"},3.87);
+      tl.set("#at-p1",{opacity:0},0);
+      tl.to("#at-p1",{opacity:1,duration:.02},3.87);
+      tl.fromTo("#at-n2",{x:-1100,filter:"blur(14px)"},{x:0,filter:"blur(0px)",duration:.5,ease:"expo.out"},3.00);
+      tl.fromTo("#at-p2",{strokeDashoffset:1},{strokeDashoffset:0,duration:.5,ease:"power2.inOut"},3.99);
+      tl.set("#at-p2",{opacity:0},0);
+      tl.to("#at-p2",{opacity:1,duration:.02},3.99);
+      tl.fromTo("#at-icon",{scale:0,rotation:-30},{scale:1,rotation:0,duration:.6,ease:"back.out(1.4)"},.25);
+      tl.to("#at-icon",{scale:1.1,duration:.14,yoyo:true,repeat:1,ease:"power2.out"},4.4);
+      tl.to(["#at-n0","#at-n1","#at-n2","#at-svg","#at-icon"],{x:-1900,duration:.4,ease:"power3.in",stagger:.02},4.62);
+      tl.fromTo("#at-say",{x:1900},{x:0,duration:.5,ease:"expo.out"},4.95);
+      tl.fromTo("#at-w0",{opacity:0},{opacity:1,duration:.08},5.15);
+      tl.fromTo("#at-w1",{opacity:0},{opacity:1,duration:.08},5.29);
+      tl.fromTo("#at-w2",{opacity:0},{opacity:1,duration:.08},5.43);
+      tl.fromTo("#at-w3",{opacity:0},{opacity:1,duration:.08},5.57);
+      tl.fromTo("#at-w4",{opacity:0},{opacity:1,duration:.08},5.71);
+      tl.fromTo("#at-w5",{opacity:0},{opacity:1,duration:.08},5.85);
+      tl.fromTo("#at-w6",{opacity:0},{opacity:1,duration:.08},5.99);
+      tl.fromTo("#at-w7",{opacity:0},{opacity:1,duration:.08},6.13);
+      tl.fromTo("#at-w8",{opacity:0},{opacity:1,duration:.08},6.27);
+      tl.fromTo("#at-light",{clipPath:"circle(0px at 960px 540px)"},{clipPath:"circle(1150px at 960px 540px)",duration:.5,ease:"power3.inOut"},6.65);
+      tl.fromTo("#at-win",{x:0,y:0,scale:1},{...{x:-605.5,y:-188.5,scale:1.55},duration:1.1,ease:"power2.inOut"},7.1);
+      tl.to("#at-win",{x:192,y:24,scale:.8,duration:.9,ease:"power2.inOut"},8.75);
+      tl.fromTo("#at-line",{y:200},{y:0,duration:.55,ease:"expo.out"},9.3);
+      tl.to("#at-light",{y:-1080,duration:.34,ease:"power3.in"},10.64);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["assistants"] = tl;
+    })();
+  </script>
+</template>
